@@ -5,7 +5,7 @@ contentType: docs
 appliesTo: ">=2608.0.0"
 ---
 
-Blade Agent 负责会话、工具调用、工作区和沙箱执行；Blade OS 提供桌面入口，Blade OAuth 负责身份，Skill Registry 提供技能，LLM Gateway 连接模型服务。部署前先弄清这些边界，排障会省很多时间。
+Blade Agent 负责会话、工具调用、工作区和沙箱执行；Blade OS 提供桌面入口，Blade OAuth 负责身份，Blade Hub 提供技能和管理能力，LLM Gateway 连接模型服务。`2612.0.0` 起沙箱容器不由 Blade Agent 自己拉起，而是交给 BSS 托管。部署前先弄清这些边界，排障会省很多时间。
 
 ## 架构与端口
 
@@ -15,9 +15,10 @@ graph LR
   U --> BA[Blade Agent :8020]
   OS --> BA
   BA --> OAuth[Blade OAuth :19000]
-  BA --> Registry[Skill Registry :8010]
+  BA --> Hub[Blade Hub :8010]
   BA --> LLM[LLM Gateway :30000]
-  BA --> Sandbox[会话沙箱 / Docker]
+  BA --> BSS[BSS 沙箱服务]
+  BSS --> Sandbox[会话沙箱容器]
   BA --> Gitea[Gitea :30030]
   Prom[Prometheus :9090] --> BA
   Grafana[Grafana :3000] --> Prom
@@ -27,7 +28,8 @@ graph LR
 | --- | ---: | --- | --- |
 | Blade OS | 80 | 桌面和应用入口 | 使用桌面时需要 |
 | Blade Agent | 8020 | Web UI、REST、Socket.IO、会话与工作区 | 必需 |
-| Skill Registry | 8010 | 技能查询、安装和同步 | 使用注册中心技能时需要 |
+| Skill Registry（Blade Hub） | 8010 | 技能查询、安装和同步 | 必需；`2612.0.0` 起是技能的唯一来源 |
+| BSS 沙箱服务 | 部署方指定 | 持久沙箱的创建、执行与资产注入 | 使用沙箱时需要 |
 | Blade OAuth | 19000 | 登录、用户身份、Token | 多用户部署需要 |
 | LLM Gateway | 30000 | 模型源管理与调用转发 | 使用统一模型网关时需要 |
 | Gitea | 30030 | 软件工厂项目仓库 | 使用软件工厂时需要 |
@@ -48,7 +50,7 @@ graph LR
 | 数据 | 默认位置或归属 | 运维动作 |
 | --- | --- | --- |
 | 会话文件和工作区 | Blade Agent 的 `workspace/` 持久化目录 | 备份、容量监控、按组织的数据保留策略 |
-| 技能快照 | `agent_env/skills/` | 随版本和会话恢复策略备份 |
+| 技能快照 | 会话目录下的 `.agents/skills/` | 随会话工作区一起备份；宿主机级技能目录已取消 |
 | 身份与 Token 元数据 | Blade OAuth 与 Blade Agent 数据库 | 限制管理端访问，建立吊销流程 |
 | 模型请求 | Blade Agent / LLM Gateway；是否出网取决于模型源 | 核对模型服务地址、日志与 tracing 后端 |
 | 软件工厂代码 | Gitea 与项目工作区 | 备份仓库，限制组织和项目权限 |

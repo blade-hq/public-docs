@@ -31,7 +31,7 @@ cp .env.example .env
 | 变量 | 必填 | 默认值 | 说明 |
 |------|------|--------|------|
 | `OAUTH_CONFIG_YAML_PATH` | 否 | `configs/oauth_config.yaml` | OAuth 配置文件路径 |
-| `BLADE_AUTH_SESSION_SECRET` | 是 | - | SessionMiddleware secret，用于 OAuth state 会话 |
+| `BLADE_AUTH_SESSION_SECRET` | 否 | 留空回退 `oauth.client_secret` | SessionMiddleware secret，用于 OAuth state 会话；`2612.0.0` 起不再提供共享默认值，生产环境请填自己的随机值 |
 
 OAuth 配置模板：
 
@@ -42,13 +42,45 @@ OAuth 配置模板：
 | `configs/oauth_config.mock.yaml` | 本地 mock 模式（不起 Casdoor） |
 | `configs/oauth_config.server.yaml` | HTTPS 反代 / 独立 SSO |
 
-## 技能
+## 服务地址
+
+平台内各服务的地址统一用 `BLADE_SERVICE_*` 表达，不再按服务各自维护一套变量名。留空即视为该服务未配置，依赖它的功能不可用。
 
 | 变量 | 必填 | 默认值 | 说明 |
 |------|------|--------|------|
-| `SKILL_REGISTRY_URL` | 否 | - | Skill Registry 地址，留空即离线模式 |
-| `BLADE_SKILL_PATHS` | 否 | - | 本地技能目录，多个用冒号分隔 |
-| `BLADE_SKILL_DOWNLOAD_CACHE` | 否 | 首个可写 skill path | 远程技能下载缓存目录 |
+| `BLADE_SERVICE_HUB_URL` | 否 | - | Blade Hub（技能与能力中心）地址；技能的唯一来源，留空即无技能可装 |
+| `BLADE_SERVICE_OS_URL` | 否 | - | Blade OS 后端地址 |
+| `BLADE_SERVICE_AGENT_URL` | 否 | - | Blade Agent 自身对外可达地址 |
+| `BLADE_SERVICE_OAUTH_URL` | 否 | - | Blade OAuth 地址 |
+| `BLADE_SERVICE_LLM_GATEWAY_URL` | 否 | - | LLM Gateway 地址 |
+| `BLADE_SERVICE_GITEA_URL` | 否 | - | Gitea 地址 |
+| `BLADE_SERVICE_TILE_URL` | 否 | - | 地图瓦片服务地址 |
+| `BLADE_SERVICE_SANDBOX_URL` | 否 | - | BSS 单执行节点地址（`host:port`，gRPC），未登记节点的部署使用 |
+
+浏览器可见的服务地址还要写进固定文件 `/etc/blade/endpoints.json`，容器内默认读这个路径。
+
+## 技能
+
+`2612.0.0` 起技能只从 Blade Hub 获取，本地技能源注入已退役。
+
+| 变量 | 必填 | 默认值 | 说明 |
+|------|------|--------|------|
+| `BLADE_SKILL_PATHS` | - | - | **已退役**。只要非空，服务在启动准备阶段直接报错退出 |
+| `SKILLS_PATH` | - | - | **已退役**，不再读取 |
+| `BLADE_SKILL_DOWNLOAD_CACHE` | - | - | **已退役**，不再读取 |
+
+升级时请从 `.env`、Compose 文件和 `--env` 传参里删除这三个变量。已有会话里的技能快照与内置技能不受影响，自定义技能需先发布到 Blade Hub 再安装。
+
+## 容器运行时
+
+| 变量 | 必填 | 默认值 | 说明 |
+|------|------|--------|------|
+| `BLADE_AGENT_PORT` | 否 | `8020` | 对外监听端口（nginx） |
+| `BLADE_AGENT_INTERNAL_PORT` | 否 | `18020` | Python uvicorn 第一个 worker 的内部端口，必须与对外端口不同，且不能是 `18021` |
+| `BLADE_AGENT_PYTHON_WORKERS` | 否 | `1` | Python worker 数量，取值 1–16 |
+| `BLADE_RUNNER_METRICS_URLS` | 否 | - | runner 指标地址，多个用逗号分隔，设置后由入口脚本透传给 Go 服务 |
+
+容器内的 Go 服务固定监听 `127.0.0.1:18021`，Python worker 从 `BLADE_AGENT_INTERNAL_PORT` 起按 2 递增分配端口。
 
 ## 可观测性
 
@@ -82,6 +114,34 @@ OAuth 配置模板：
 | `SANDBOX_PIP_INDEX_URL` | 否 | - | 沙箱内 pip 源地址 |
 | `SANDBOX_NPM_CONFIG_REGISTRY` | 否 | - | 沙箱内 npm 源地址 |
 
+## 沙箱调度（BSS）
+
+`2612.0.0` 起持久沙箱由 BSS（blade-sandbox-service）提供，Blade Agent 不再在本机 Docker 里直接拉起沙箱容器。两种接入模式二选一。
+
+BSS 集群（含只有一台 combined 节点的情况）：
+
+| 变量 | 必填 | 默认值 | 说明 |
+|------|------|--------|------|
+| `BLADE_SANDBOX_CLUSTER_URL` | 是 | - | BSS 控制面地址（可从 Blade Agent 网络访问） |
+| `BLADE_OS_SERVICE_TOKEN` | 是 | - | 值为 BSS 的 `BLADE_SANDBOX_CONTROL_TOKEN`；不要填 OS 的另一份密钥 |
+
+未登记的单执行节点（不配 `BLADE_SANDBOX_CLUSTER_URL`，改配下面三项）：
+
+| 变量 | 必填 | 默认值 | 说明 |
+|------|------|--------|------|
+| `BLADE_SERVICE_SANDBOX_URL` | 是 | - | 该节点地址，形如 `192.0.2.10:19090` |
+| `BLADE_SERVICE_SANDBOX_PANEL_URL` | 是 | - | 该节点管理面板地址 |
+| `BLADE_SANDBOX_SERVICE_TOKEN` | 是 | - | 该节点的服务凭据 |
+
+跨机器部署时，沙箱回连 Blade Agent 和代码仓库要使用可达地址，不能依赖沙箱侧的 `host.docker.internal`：
+
+| 变量 | 必填 | 默认值 | 说明 |
+|------|------|--------|------|
+| `BLADE_PUBLIC_API_URL` | 否 | - | 沙箱可达的 Blade Agent 公开地址 |
+| `BLADE_SERVICE_GITEA_URL` | 否 | - | 沙箱可达的 Gitea 地址 |
+
+会话 runner 不需要配置上面这些路由与集群级凭据：它从 Blade Agent 拿到本次执行的节点地址、凭据和绑定。
+
 ## 记忆
 
 | 变量 | 必填 | 默认值 | 说明 |
@@ -92,17 +152,13 @@ OAuth 配置模板：
 
 ```yaml
 version: 1
-mode: auto          # auto | vector | lexical
-vector:
-  provider: openai_compatible
-  model: text-embedding-v4
-  base_url: https://api.siliconflow.cn/v1
-  api_key_env: SILICONFLOW_API_KEY
-  dims: 1024
 lexical:
   tokenizer: simple
   min_score: 0.05
+  top_k: 8
 ```
+
+`2612.0.0` 起记忆后端只保留词法检索。旧配置里的 `mode: auto|vector` 仍能读，但只会走词法检索，`vector.*`（含 embedding 提供者与维度）全部被忽略。不再需要 embedding key，也不要再按向量维度规划存储。
 
 ## 其他
 

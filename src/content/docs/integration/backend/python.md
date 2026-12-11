@@ -43,6 +43,22 @@ created = await client.create_session(intent="用户任务")
 session_id = created.id  # 注意：Python 用 .id，不是 session_id
 ```
 
+### 创建匿名会话
+
+传 `anonymous=True` 得到可凭链接访问的会话（`2612.0.0` 起）。创建仍需账号凭证，拿到的 `session_id` 是 UUID v4，每个账号最多 6 个：
+
+```python
+created = await client.create_session(intent="外部演示", anonymous=True)
+link_client = client.for_anonymous_session(created.id)
+```
+
+`link_client` 只能访问这个会话，不能读普通会话或用户级资源。清理名单用创建者的客户端：
+
+```python
+items = await client.list_anonymous_sessions()
+await client.delete_anonymous_session(created.id)
+```
+
 ## 流式对话
 
 `client.chat(...)` 返回异步事件迭代器，事件类型有 `TurnStart`、`TurnPatch`、`TurnEnd`、`ChatEnd`、`SystemError`，用 `event.kind` 区分：

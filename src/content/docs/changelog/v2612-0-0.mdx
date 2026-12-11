@@ -1,0 +1,106 @@
+---
+title: v2612.0.0
+description: 智能体运行迁入 Go 网关，技能来源收口到 Blade Hub，沙箱所有权交给 BSS，向量记忆下线。
+contentType: changelog-release
+version: "2612.0.0"
+line: "2612"
+date: 2026-12-02
+channel: stable
+breaking: true
+requires:
+  - name: Blade Hub
+    note: 技能来源收口到 Blade Hub；本地技能注入已退役，技能治理与知识库能力也在 Hub 侧
+  - name: Blade OAuth
+    note: 手机号自助注册、单浏览器登录策略和通用 RBAC 需要对应的 Blade OAuth 版本
+range: "v2610.0.0..v2612.0.0"
+commits: 20
+refs: ["#4798", "#4758", "#3261", "#4683", "#4726", "#4732", "#4366", "#4506", "#4636", "#4578", "#4230", "#4238", "#4345", "#4286", "#3515", "#3481", "#4450", "#4799", "#3171", "#4071"]
+summary: 容器内多了一个 Go 服务、幂等数据库桥接、技能只从 Blade Hub 来、沙箱改由 BSS 托管、向量记忆下线，另有 A2A 智能体与匿名沙盒会话。
+sidebar:
+  hidden: true
+---
+
+<div class="release-heading"><span class="release-badge stable">正式版</span><time>2026-12-02</time><span class="release-risk danger">破坏性变更</span><span class="release-risk">需同步 Blade Hub</span><span class="release-risk">需同步 Blade OAuth</span></div>
+
+<p class="article-deck">2612 把智能体运行的主体搬进 Go：容器里多一个常驻服务，Python 变成可横向扩的 HTTP worker。同一批改动里，技能来源只剩 Blade Hub，持久沙箱交给 BSS，向量记忆整体下线。升级前必须先清掉旧技能路径配置，否则服务会拒绝启动。</p>
+
+## 部署前必读
+
+- `BLADE_SKILL_PATHS` 已退役。**只要它非空，服务在启动准备阶段直接报错退出**；`SKILLS_PATH` 和 `BLADE_SKILL_DOWNLOAD_CACHE` 一并失效。技能统一发布到 Blade Hub 后安装使用，已有会话里的技能快照保留。
+- 向量记忆下线。`configs/memory.example.yaml` 里的 `vector:` 段落被删除，旧配置里的 `mode: auto|vector` 仍可读但只走词法检索，`vector.*` 选项被忽略。
+- 沙箱不再由 Blade Agent 在本机 Docker 里直接拉起。持久用户沙箱的所有权交给 BSS，仓库内的 `docker/sandbox-images/` 已删除；`SANDBOX_IMAGE` 继续指向部署方或 BSS 提供的镜像。
+- 容器镜像的进程结构变了：nginx 在最前，Go 服务监听 18021，Python uvicorn worker 监听 18020 起。旧的自定义启动脚本、健康检查和反代若写死了内部端口，升级前要重新核对。
+- 升级路径做了幂等桥接：数据库只增不删，2608 和 2610 的库可以直接升到 2612，SDK 双向兼容。（#4798）
+
+## 变更
+
+### 运行时与网关
+
+智能体运行整体切到 Go，`/config.json`、看板项目会话列表、Daemon 连接与终端 WebSocket、手机设备列表、远程电脑大文件传输、浏览器 OAuth 登录与回调都改由 Go 服务处理，Python 侧只保留业务接口。入口脚本按 `BLADE_AGENT_PYTHON_WORKERS` 起多个 uvicorn worker，Go 服务先就绪再放流量。（#4726、#4732）
+
+规划与待办合并成统一的执行进度图，全 Go 实现，删掉了影子 LLM 和 `PLAN.yaml`。仍按文件读取 `PLAN.yaml` 的外部脚本需要改。(#4683)
+
+### 技能与记忆
+
+技能来源收口：装配与安装只认 Blade Hub（`BLADE_SERVICE_HUB_URL`），本地目录注入这条路径已经拆除。这次重构同时清理了一批可维护性债务，退役技能源配置的启动校验也在其中。（#3261）
+
+记忆后端下线 Mem0 和 Chroma，只保留词法检索，配置新增 `lexical.top_k`（默认 8）。原本依赖 embedding 做语义召回的部署，召回质量会下降，需要重新评估记忆配置。（#4758）
+
+长会话的存储与展示做了治理：历史按需分页，展示投影有上界，压缩时落检查点，避免超长会话把内存和首屏拖垮。（#4799）
+
+### 沙箱与执行
+
+持久用户沙箱的所有权交给 BSS：内置技能、browserd、blade CLI 和依赖安装都改由 BSS 注入，Blade Agent 退出本机 Docker 与 TCP 执行链路，改为强类型协议调用并核对业务结果。会话 runner 不再预配集群级凭据，而是从 Blade Agent 拿到本次执行的节点地址与凭据。（#3171、#4071）
+
+### 会话 API
+
+新增认证创建的匿名沙盒会话：创建者可凭链接访问，每个账号最多六个，可主动清理。（#3515）已有沙盒会话可以通过 API 升级整套配置，升级只追加上下文、保留模型消息前缀，过期版本的重试会被拒绝。（#3481）
+
+### 智能体能力
+
+- 支持在对话中调用 Blade Hub 的 A2A 智能体。（#4366）
+- 用户可配置个人模型服务，管理侧也有对齐的配置能力，不再只能依赖部署级模型列表。（#4506、#4636）
+- 手机可以作为 daemon 设备接入，取代原来的 remote-adb 方案。（#4345）
+
+### 连接器与插件
+
+连接器补齐说明书、使用规则与连接后引导，详情页和推送设置统一；外发动作先冻结再等所有者确认。（#4286）
+
+插件接管文件面板：MCP App 可以声明文件打开方式，从聊天里直接打开和编辑。内置公文校对从手动启用改为默认启用，同时保护未保存的编辑草稿。（#4230、#4238）
+
+### 界面与反馈
+
+输入舱、隐藏式轨迹视图、列宽拖拽和发送反馈重做，首字延迟的体感明显不同。（#4450）新增用户问题反馈与管理端回复：左列表右预览、列表分页、附件可分享、通知里带图片直链，智能体也能代为提交反馈。（#4578）
+
+## 内部变更
+
+沙箱镜像目录 `docker/sandbox-images/` 整个移除，镜像改由 BSS 侧维护。`AGENTS.md`、浏览器构建和 CI 里引用该目录的路径都要一并清理。
+
+仓库里现在有两个独立产品：Blade Agent（BA）和 Personal Agent（PA）。两者共用同一个仓库但独立版本、独立镜像，PA 的 tag 形如 `pa-v2612.0.0`，不走 BA 的 npm 与 PyPI 发版。
+
+## 前置条件
+
+- 目标环境已部署包含 2612 技能治理能力的 Blade Hub，并配置 `BLADE_SERVICE_HUB_URL`。技能不再有本地兜底来源。
+- 目标环境的 Blade OAuth 已包含通用 RBAC、单浏览器登录策略和手机号自助注册所需的版本；否则管理员判定和登录策略会按旧行为执行。
+- 从 `.env`、Compose 文件和 `--env` 传参里删除 `BLADE_SKILL_PATHS`、`SKILLS_PATH`、`BLADE_SKILL_DOWNLOAD_CACHE`。
+- 自定义启动脚本、健康检查和反代已按新进程结构核对：对外仍是 8020，Go 在 18021，Python worker 从 18020 起。
+
+## 升级步骤
+
+1. 备份数据库与工作区。2612 的迁移只增不删，但仍要先有可回滚的备份。
+2. 清理技能路径相关配置，确认 `BLADE_SKILL_PATHS` 为空或已删除。
+3. 按需更新记忆配置：删除 `vector:` 段落，需要时补 `lexical.top_k`。
+4. 部署 `v2612.0.0` 的 Blade Agent 与 runner 镜像，同步 Blade Hub 与 Blade OAuth。
+5. 验证启动日志里 Go 服务与所有 uvicorn worker 都已就绪，再验证登录、会话创建、技能安装、沙箱内 browserd 与 blade CLI。
+6. SDK 使用与服务端相同的 `2612.0.0` 版本；`/api/version` 的 `min_sdk` 仍是 `1.1.1`。
+
+## 回滚方式
+
+回滚镜像与 SDK 到升级前的 2610 版本，并同时回滚 Blade Hub 与 Blade OAuth。数据库桥接是单向的：2612 落库的结构 2610 不认，回到 2610 要用升级前的数据库备份恢复，不能只切镜像。回滚后重新检查 `BLADE_SKILL_PATHS` 是否又被旧配置带回来。
+
+## 已知限制
+
+- 技能只有 Blade Hub 一个来源。Hub 不可用时不能安装新技能，已有会话快照与内置技能仍可用。
+- 记忆只剩词法检索，不提供语义召回。
+- 正式版 tag 为 `v2612.0.0`，之后 2612 接续版本在 `release/v2612` 上按 patch 递增；本文只覆盖 2612 首发，不含后续 2612.x 修复。
+- v2610.0.0 正式版和 v2610.x 补丁没有单独的更新日志页面，本文以 `v2610.0.0` 为对比基线。

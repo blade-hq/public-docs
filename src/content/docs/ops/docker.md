@@ -8,7 +8,7 @@ description: Docker 部署的配置、使用步骤、接口行为和排查说明
 ```mermaid
 graph TD
     A[Blade OAuth（兼容 Casdoor 接口）] --> C[blade-agent]
-    B[Skill Registry] --> C
+    B[Blade Hub（技能注册中心）] --> C
     C --> D[Blade OS]
     E[LLM Gateway] --> C
     F[Langfuse] -.-> C
@@ -27,7 +27,7 @@ graph TD
 | 启动顺序 | 服务 | 端口 | 地址 |
 |---------|------|------|------|
 | 1 | Blade OAuth | 19000 | `http://<host>:19000` |
-| 2 | Skill Registry | 8010 | `http://<host>:8010` |
+| 2 | Blade Hub（技能注册中心） | 8010 | `http://<host>:8010` |
 | 3 | Blade Agent | 8020 | `http://<host>:8020` |
 | 4 | Blade OS | 80 | `http://<host>` |
 | 5 | LLM Gateway | 30000 | `http://<host>:30000` |
@@ -59,16 +59,25 @@ volumes:
 
 ### blade-agent 后端
 
-blade-agent 使用 Python + FastAPI，启动命令：
+blade-agent 的镜像里同时跑 nginx、Go 服务和 Python worker，入口脚本负责按顺序拉起它们：
 
-```bash
-uv run uvicorn blade_agent.server.app:create_app --factory --port 8020
-```
+| 层 | 监听 | 职责 |
+|----|------|------|
+| nginx | `8020`（对外） | 静态前端、Swagger 静态资源、把请求分发给 Go 或 Python |
+| Go 服务 | `127.0.0.1:18021` | Socket.IO、会话运行时、`/config.json`、看板、终端与远程设备等网关类接口 |
+| Python worker | `18020` 起，按 2 递增 | 业务接口（会话、技能、方案、管理端等） |
+
+因此容器部署时不要再用旧的单进程启动命令。需要调 Python 并发时改 `BLADE_AGENT_PYTHON_WORKERS`（1–16），入口脚本会按数量推导端口并生成 nginx upstream。想脱离镜像手动跑 Python 时，`uv run uvicorn blade_agent.server.app:create_app --factory --port 8020` 仍然可用，但这样没有 Go 服务，网关类接口不完整。
 
 关键配置：
 - 不要使用 `--reload`，会导致 workspace 文件写入触发重启、断开 WebSocket
 - 认证配置通过 `OAUTH_CONFIG_YAML_PATH` 指向 YAML 文件
 - `BLADE_AGENT_HOST_DIR` 在容器部署时需设置为宿主机路径
+- `BLADE_AGENT_INTERNAL_PORT` 与 `BLADE_AGENT_PORT` 必须不同，且不能是 `18021`
+
+### 会话 runner
+
+`2612.0.0` 起 runner 有独立镜像，与主镜像分开部署。主镜像把沙箱执行交给 runner，runner 再从 Blade Agent 拿到本次执行的节点地址与凭据，不需要配置集群级的 BSS 或路由凭据。升级时主镜像与 runner 镜像要一起换。
 
 ### LLM Gateway
 
@@ -111,10 +120,11 @@ services:
 
 | 路径 | 说明 |
 |------|------|
-| `workspace/` | 会话文件、工作空间数据 |
-| `agent_env/skills/` | 技能快照 |
+| `workspace/` | 会话文件、工作空间数据；技能快照也在会话目录的 `.agents/skills/` 下 |
 | `casdoor_data` | Casdoor 配置和数据 |
 | `config/config.yaml` | LLM Gateway 源配置（会被管理 API 回写） |
+
+`agent_env/skills/` 这个宿主机级技能目录已经不存在：`2612.0.0` 起技能只从 Blade Hub 安装，快照跟着会话走。旧部署里指向它的 `SKILLS_PATH`、`BLADE_SKILL_PATHS` 需要删掉，否则服务会拒绝启动。
 
 ## 部署自检
 
@@ -124,7 +134,7 @@ services:
 # 1. Blade OAuth
 curl -f http://<host>:19000/api/health
 
-# 2. Skill Registry
+# 2. Blade Hub（技能注册中心）
 curl -f http://<host>:8010/api/health
 
 # 3. Blade Agent
