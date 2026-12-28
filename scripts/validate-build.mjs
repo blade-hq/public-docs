@@ -1,52 +1,99 @@
 import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
+import { strFromU8, unzipSync } from 'fflate';
 
-const index = readFileSync('dist/index.html', 'utf8');
-const pagefind = JSON.parse(readFileSync('dist/pagefind/pagefind-entry.json', 'utf8'));
+const DIST = process.env.WORD_EXPORT_DIST_DIR ? resolve(process.env.WORD_EXPORT_DIST_DIR) : 'dist';
+const index = readFileSync(join(DIST, 'index.html'), 'utf8');
+const pagefind = JSON.parse(readFileSync(join(DIST, 'pagefind/pagefind-entry.json'), 'utf8'));
 const errors = [];
 
 if (!/<html[^>]+lang="zh-CN"/.test(index)) errors.push('dist/index.html 的 lang 不是 zh-CN');
 if (!Object.keys(pagefind.languages || {}).some((lang) => lang.startsWith('zh'))) errors.push('Pagefind 没有生成中文索引');
-if (!readFileSync('dist/blog/rss.xml', 'utf8').includes('<rss')) errors.push('Blog RSS 未生成');
-if (!readFileSync('dist/changelog/rss.xml', 'utf8').includes('<rss')) errors.push('Changelog RSS 未生成');
+if (!readFileSync(join(DIST, 'blog/rss.xml'), 'utf8').includes('<rss')) errors.push('Blog RSS 未生成');
+if (!readFileSync(join(DIST, 'changelog/rss.xml'), 'utf8').includes('<rss')) errors.push('Changelog RSS 未生成');
 
-// Validate build-time Word export manifest & artifacts
-const manifestPath = 'dist/exports/word/manifest.json';
+// Confirm NO stale per-page Word exports directory exists
+const legacyPerPageDir = join(DIST, 'exports/word');
+if (existsSync(legacyPerPageDir)) {
+  errors.push('检测到旧版逐页导出目录 dist/exports/word/，请彻底移除以免双体系并存');
+}
+
+// Validate whole-manual Word export manifest & single .docx artifact
+const manifestPath = join(DIST, 'exports/manual-manifest.json');
 if (!existsSync(manifestPath)) {
-  errors.push('Word 导出清单 dist/exports/word/manifest.json 未生成');
+  errors.push('整本手册导出清单 dist/exports/manual-manifest.json 未生成');
 } else {
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
-  const slugs = Object.keys(manifest);
-  if (slugs.length < 50) errors.push(`Word 导出页数异常偏少：${slugs.length}`);
+  const docxPath = join(DIST, manifest.docx || '');
 
-  for (const slug of ['index', 'guide/chat', 'ops/architecture', 'whitepaper']) {
-    const entry = manifest[slug];
-    if (!entry) {
-      errors.push(`Word 导出清单缺少关键页面：${slug}`);
-      continue;
-    }
-    const docxPath = join('dist', entry.docx);
-    if (!existsSync(docxPath)) {
-      errors.push(`Word 导出文件缺失：${docxPath}`);
-      continue;
-    }
+  if (!manifest.docx || !existsSync(docxPath)) {
+    errors.push(`整本手册 Word 文件缺失：${docxPath}`);
+  } else {
     const buf = readFileSync(docxPath);
-    if (buf.length < 2000 || buf[0] !== 0x50 || buf[1] !== 0x4b) {
-      errors.push(`Word 导出文件不是有效 OOXML (.docx)：${docxPath}`);
-    }
-    for (const video of entry.videos || []) {
-      const videoPath = join('dist', video.src);
-      if (!existsSync(videoPath)) {
-        errors.push(`Word 清单引用的视频不存在 (${slug})：${videoPath}`);
+    if (buf.length < 50_000 || buf[0] !== 0x50 || buf[1] !== 0x4b) {
+      errors.push(`整本手册文件不是有效 OOXML (.docx) 或体积异常：${docxPath} (${buf.length} bytes)`);
+    } else {
+      try {
+        const files = unzipSync(new Uint8Array(buf));
+        const docXmlBytes = files['word/document.xml'];
+        const settingsXmlBytes = files['word/settings.xml'];
+        if (!docXmlBytes) {
+          errors.push('整本手册 .docx 缺少 word/document.xml');
+        } else {
+          const docXml = strFromU8(docXmlBytes);
+          if (!docXml.includes('Blade Agent 产品使用与运维手册')) {
+            errors.push('整本手册缺少封面标题「Blade Agent 产品使用与运维手册」');
+          }
+          if (!docXml.includes('TOC \\o') && !docXml.includes('TOC ')) {
+            errors.push('整本手册缺少 Word 原生目录域（TOC）');
+          }
+          if (!docXml.includes('w:anchor="chapter_')) {
+            errors.push('整本手册缺少章节书签内部跳转（InternalHyperlink）');
+          }
+          if (!docXml.includes('见第 ')) {
+            errors.push('整本手册缺少「见第 X 章」站内链接改写');
+          }
+          if (!docXml.includes('图 4-1') && !docXml.includes('图 ')) {
+            errors.push('整本手册缺少按章编号的图题（图 X-k）');
+          }
+          if (!docXml.includes('表 ')) {
+            errors.push('整本手册缺少按章编号的表题（表 X-k）');
+          }
+          // Ensure older changelog versions were NOT embedded as chapters
+          if (/第\s*\d+\s*章\s+v2608\.|第\s*\d+\s*章\s+v2610\./.test(docXml)) {
+            errors.push('整本手册不应把 v2608 / v2610 早期版本更新日志嵌入为独立章节');
+          }
+        }
+        if (!settingsXmlBytes || !strFromU8(settingsXmlBytes).includes('updateFields')) {
+          errors.push('整本手册 word/settings.xml 未启用 updateFields 自动更新目录页码');
+        }
+      } catch (err) {
+        errors.push(`解析整本手册 OOXML 失败：${err.message}`);
       }
     }
   }
 
-  if ((manifest['ops/architecture']?.mermaids || 0) < 1) {
-    errors.push('ops/architecture 的 Mermaid 流程图未嵌入到 Word 导出');
+  if ((manifest.parts || 0) < 5) {
+    errors.push(`整本手册篇数异常偏少：${manifest.parts}`);
   }
-  if ((manifest['whitepaper']?.mermaids || 0) < 3) {
-    errors.push('whitepaper 的 3 张 Mermaid 流程图未全部嵌入到 Word 导出');
+  if ((manifest.chapters || 0) < 55) {
+    errors.push(`整本手册章节数异常偏少：${manifest.chapters}`);
+  }
+  if ((manifest.mermaids || 0) < 5) {
+    errors.push(`整本手册嵌入的 Mermaid 流程图数量异常偏少：${manifest.mermaids}`);
+  }
+  if ((manifest.images || 0) < 15) {
+    errors.push(`整本手册嵌入的截图数量异常偏少：${manifest.images}`);
+  }
+  if ((manifest.internalLinks || 0) < 30) {
+    errors.push(`整本手册解析的站内跨章链接数量异常偏少：${manifest.internalLinks}`);
+  }
+
+  for (const video of manifest.videos || []) {
+    const videoPath = join(DIST, video.src);
+    if (!existsSync(videoPath)) {
+      errors.push(`整本手册清单引用的视频不存在：${videoPath}`);
+    }
   }
 }
 
@@ -54,4 +101,4 @@ if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);
 }
-console.log('构建产物校验通过（含全站 Word 导出产物）');
+console.log('构建产物校验通过（含整本手册 Word 导出与离线视频清单）');
