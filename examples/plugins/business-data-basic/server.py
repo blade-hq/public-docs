@@ -30,9 +30,9 @@ def respond(method, params):
     if method == "tools/list":
         return {"tools": [TOOL]}
     if method == "tools/call":
-        dataset = params.get("arguments", {}).get("dataset")
+        dataset = (params.get("arguments") or {}).get("dataset")
         if params.get("name") != TOOL["name"] or dataset not in DATA:
-            raise ValueError("请选择销售或库存")
+            return {"isError": True, "content": [{"type": "text", "text": "请选择销售或库存"}]}
         result = {"dataset": dataset, "rows": DATA[dataset], "row_count": len(DATA[dataset])}
         return {"content": [{"type": "text", "text": json.dumps(result)}]}
     return None
@@ -49,6 +49,6 @@ for line in sys.stdin:
             reply["error"] = {"code": -32601, "message": "不支持此操作"}
         else:
             reply["result"] = result
-    except (KeyError, ValueError, TypeError):
+    except (KeyError, ValueError, TypeError, AttributeError):
         reply["error"] = {"code": -32602, "message": "请检查输入内容"}
     print(json.dumps(reply, ensure_ascii=False), flush=True)
