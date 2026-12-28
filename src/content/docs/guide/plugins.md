@@ -7,7 +7,7 @@ description: 通过公文校对了解插件的技能、工具和专用界面，�
 
 ## 用「公文校对」改一份通知
 
-<img src="../../images/extensions/proofread.png" alt="公文校对界面左侧标出原文中的按排，右侧建议改为安排，可采纳或忽略，右上角可保存">
+<a href="../../images/extensions/proofread.png" aria-label="查看完整大图"><img src="../../images/extensions/proofread.png" alt="公文校对界面左侧标出原文中的按排，右侧建议改为安排，可采纳或忽略，右上角可保存"></a>
 
 这份示例通知把「安排」写成了「按排」。左边保留原文和版式，右边解释为什么建议修改。可以这样试一次。
 
