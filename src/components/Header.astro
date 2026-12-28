@@ -5,7 +5,7 @@ import SocialIcons from '@astrojs/starlight/components/SocialIcons.astro';
 import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
 import ExportWord from './ExportWord.astro';
 
-const base = import.meta.env.BASE_URL;
+const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
 const pathname = Astro.url.pathname;
 const items = [
   { label: '使用文档', href: `${base}guide/getting-started/`, active: !pathname.includes('/changelog/') && !pathname.includes('/blog/') },

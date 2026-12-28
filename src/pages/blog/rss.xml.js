@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 const escapeXml = (value = '') => value.replace(/[<>&'\"]/g, (char) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' })[char]);
 
 export async function GET({ site }) {
-  const base = import.meta.env.BASE_URL;
+  const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
   const posts = (await getCollection('docs'))
     .filter((entry) => entry.data.contentType === 'blog-post' && !entry.data.draft)
     .sort((a, b) => (b.data.date?.getTime() || 0) - (a.data.date?.getTime() || 0));

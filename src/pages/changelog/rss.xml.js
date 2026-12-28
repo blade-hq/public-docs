@@ -4,7 +4,7 @@ import { compareReleaseEntries } from '../../lib/content';
 const escapeXml = (value = '') => value.replace(/[<>&'\"]/g, (char) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' })[char]);
 
 export async function GET({ site }) {
-  const base = import.meta.env.BASE_URL;
+  const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
   const releases = (await getCollection('docs'))
     .filter((entry) => entry.data.contentType === 'changelog-release' && !entry.data.draft)
     .sort(compareReleaseEntries);
