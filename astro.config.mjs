@@ -4,8 +4,9 @@ import mermaid from 'astro-mermaid';
 import starlightLinksValidator from 'starlight-links-validator';
 import rewritePublicAssets from './src/plugins/rewrite-public-assets.mjs';
 
-const site = process.env.SITE_URL || 'https://blade-hq.github.io';
 const base = process.env.BASE_PATH || '/public-docs';
+const defaultSite = base === '/' ? 'https://docs.bladeai.com.cn' : 'https://blade-hq.github.io';
+const site = process.env.SITE_URL || defaultSite;
 
 export default defineConfig({
   site,
