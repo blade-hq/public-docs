@@ -5,6 +5,16 @@ description: 为插件声明个人配置，在调用时读取用户填写的信�
 
 库存演示用固定数据，不需要业务账号。接入真实系统时，如果每个人能看的仓库不同，应让用户在插件的配置弹窗里填写自己的信息。业务系统仍需检查这个账号的访问权限。
 
+## 在 BA 里找到配置入口
+
+安装[业务数据完整版](../overview/#试用完整版)后，回到 Blade 智能助手（BA），先发一条消息。点输入框左下角的加号，打开「连接器」，在「插件」下找到「业务数据」，点「填写配置」。
+
+<a href="../../../images/extensions/configentry.png" aria-label="查看原图，BA 对话中的连接器菜单和业务数据插件的填写配置入口"><img src="../../../images/extensions/configentry.png" alt="BA 对话中的连接器菜单和业务数据插件的填写配置入口"></a>
+
+在弹窗中填写公开示例值 `demo-token`，默认数据集选择 `sales`，点「保存」。这个示例只使用本地数据，请勿填写真实凭据。
+
+<a href="../../../images/extensions/config.png" aria-label="查看原图，BA 对话上方打开业务数据配置窗口，包含演示令牌、默认数据集和保存按钮"><img src="../../../images/extensions/config.png" alt="BA 对话上方打开业务数据配置窗口，包含演示令牌、默认数据集和保存按钮"></a>
+
 ## 声明配置表单
 
 [完整示例](../overview/#试用完整版)用两个字段演示配置过程。在 `plugin.json` 的 `extensions["cn.com.bladeai.agent"]` 对象里加入以下属性，保留原有显示名称。

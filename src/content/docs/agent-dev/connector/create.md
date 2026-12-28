@@ -20,7 +20,7 @@ description: 通过对话创建连接器，或用已有的 MCP 服务地址接�
 
 服务提供方已经提供 **Streamable HTTP MCP** 接入地址时，选择「新建」→「填写已有链接」。
 
-<img src="../../../images/connectors/link.png" alt="填写已有链接表单，包含名称、说明、服务连接地址、可选访问密钥和保存连接器按钮">
+<a href="../../../images/connectors/link.png" aria-label="查看原图，填写已有链接表单，包含名称、说明、服务连接地址、可选访问密钥和保存连接器按钮"><img src="../../../images/connectors/link.png" alt="填写已有链接表单，包含名称、说明、服务连接地址、可选访问密钥和保存连接器按钮"></a>
 
 填写名称、用途和服务连接地址。图中的 `https://example.com/mcp` 只展示格式，请换成服务方提供的实际地址。需要访问密钥时，只在「访问密钥（可选）」中填写。
 

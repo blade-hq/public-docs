@@ -16,6 +16,8 @@ description: 通过公文校对了解插件的技能、工具和专用界面，�
 3. 打开返回的副本。如果看到普通 Word 预览，在「打开方式」里选择「公文校对」。
 4. 点一条建议，核对原文和原因。确定要改就点「采纳」，保留原文就点「忽略」，也可以直接编辑正文。最后点「保存」，把修改写回副本。
 
+<a href="../../images/extensions/proofentry.png" aria-label="查看原图，BA 对话的加号菜单中，连接器下方的插件列表里有公文校对开关"><img src="../../images/extensions/proofentry.png" alt="BA 对话的加号菜单中，连接器下方的插件列表里有公文校对开关"></a>
+
 ## 一个插件里有什么
 
 | 组成 | 在公文校对里负责什么 |
@@ -40,9 +42,9 @@ description: 通过公文校对了解插件的技能、工具和专用界面，�
 
 ## 安装并使用一个插件
 
-下面用「业务数据」演示怎样上传和安装个人插件。内置的「公文校对」可以直接在对话里启用，无需上传。
+下面用「业务数据」演示怎样在能力中心上传并安装个人插件，再回到 BA 对话启用。内置的「公文校对」可以直接在对话里启用，无需上传。
 
-<video controls playsinline preload="none" poster="../../images/extensions/install.png" src="../../images/extensions/plugin-install.mp4" aria-label="在能力中心上传业务数据示例包并安装" style="width:100%;height:auto"></video>
+<video controls playsinline preload="none" poster="../../images/extensions/install.png" src="../../images/extensions/plugin-install.mp4" aria-label="在能力中心上传业务数据示例包并安装，回到 BA 对话找到插件开关" style="width:100%;height:auto"></video>
 
 ### 1. 在能力中心安装
 
@@ -50,17 +52,17 @@ description: 通过公文校对了解插件的技能、工具和专用界面，�
 
 想跟着本页练习，先[下载业务数据示例包](../../downloads/business-data-0.1.0.zip)。点页面上方的「上传」，选择下载的 ZIP，再点上传框里的「上传」。名称会从包里自动读取。如果提示已有同名插件，先确认是否要替换，避免覆盖自己的版本。
 
-<img src="../../images/extensions/upload.png" alt="上传插件，已选择业务数据示例包，右下角可确认上传">
+<a href="../../images/extensions/upload.png" aria-label="查看原图，上传插件，已选择业务数据示例包，右下角可确认上传"><img src="../../images/extensions/upload.png" alt="上传插件，已选择业务数据示例包，右下角可确认上传"></a>
 
 在「我的」里找到「业务数据」，点击「安装」。看到「已安装 · 卸载」就可以回到对话了。
 
-<img src="../../images/extensions/install.png" alt="能力中心插件页，上传后的业务数据插件右下角有安装按钮">
+<a href="../../images/extensions/install.png" aria-label="查看原图，能力中心插件页，上传后的业务数据插件右下角有安装按钮"><img src="../../images/extensions/install.png" alt="能力中心插件页，上传后的业务数据插件右下角有安装按钮"></a>
 
 ### 2. 在对话里打开开关
 
 用同一账号回到智能助手，新建对话，点击输入框旁的「加号」，选择「连接器」。在「插件」一栏打开「业务数据」旁的开关。如果还没发第一条消息，先选中插件，发送时就会一并启用。
 
-<img src="../../images/extensions/enable.png" alt="从加号打开连接器，插件一栏的业务数据已开启，订单查询需要填写配置">
+<a href="../../images/extensions/enable.png" aria-label="查看原图，从加号打开连接器，插件一栏的业务数据已开启，订单查询需要填写配置"><img src="../../images/extensions/enable.png" alt="从加号打开连接器，插件一栏的业务数据已开启，订单查询需要填写配置"></a>
 
 这个示例不用登录。其他插件如需配置，请先发一条消息进入对话，再打开插件列表。如果显示「未登录」或「填写配置」，点击提示，在弹窗里填写自己的账号信息并保存。以后把鼠标移到插件名称上，点「更新配置」修改。只安装来源可信的插件，不要把密码或密钥发到对话里。
 
