@@ -34,7 +34,7 @@ description: 核对个人连接器的文件、认证状态与可调用操作，�
 
 ## 处理配置和失败
 
-个人配置由平台在工具调用时通过 `params._meta["cn.com.bladeai.agent/credentials"]` 提供。需要保持登录时，用同一命名空间下的 `connection_state` 传递私有状态。不要把它们写进工具参数、日志或返回给助手的正文。
+个人配置由平台在工具调用时通过 `params._meta["cn.com.bladeai.agent/credentials"]` 提供。自行维护登录会话的连接器可以用同一命名空间下的 `connection_state` 传递私有状态。不要把它们写进工具参数、日志或返回给助手的正文。
 
 | 测试 | 预期 |
 | --- | --- |
@@ -42,6 +42,23 @@ description: 核对个人连接器的文件、认证状态与可调用操作，�
 | 查不存在的商品 | 查询成功且结果为空，和真实的 0 件库存有区别 |
 | 登录已过期 | 返回 `isError: true`，并在 `_meta["cn.com.bladeai.agent/auth"]` 传入 `{"status":"login_required"}` |
 | 目标系统拒绝访问或超时 | 说明失败原因，不把它当成空列表，也不自动重复写操作 |
+
+## 使用当前企业身份
+
+如果组织已在 Blade OAuth 配置目标系统的认证源，并支持自动刷新凭据，个人 stdio 连接器可以复用当前成员的企业身份。在上例的 `connector` 对象内增加以下字段，与 `lifecycle` 和 `operations` 并列。
+
+```json
+{
+  "authorization": {
+    "type": "enterprise",
+    "provider_id": "warehouse-example"
+  }
+}
+```
+
+将 `warehouse-example` 换成管理员提供的认证源标识。这里不填登录网址，也无需用户再填写账号和密钥。成员点击「连接」后，用只读查询核对当前账号能访问的仓库。
+
+平台负责获取和刷新凭据。连接、验证和业务操作每次都从本次请求的 `credentials` 中读取 `access_token`。不要缓存、回传或写入 `connection_state`。列出工具时无需凭据。
 
 ## 在小程序里复用
 
