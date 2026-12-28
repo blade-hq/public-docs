@@ -118,7 +118,7 @@ cd business-data
 zip ../business-data-0.1.0.zip plugin.json mcp.json requirements.txt server.py
 ```
 
-在能力中心的「插件」页点击「上传」，选择 ZIP，名称用 `business-data`。上传后点击「安装」。新建对话，在「加号 → 连接器 → 插件」里打开「业务数据」。详细操作见[安装并使用一个插件](../../../guide/plugins/#安装并使用一个插件)。
+在能力中心的「插件」页点击「上传」，选择 ZIP，页面会从清单中读取名称 `business-data`。上传后点击「安装」。新建对话，在「加号 → 连接器 → 插件」里打开「业务数据」。详细操作见[安装并使用一个插件](../../../guide/plugins/#安装并使用一个插件)。
 
 ## 完成第一次调用
 

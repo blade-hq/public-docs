@@ -83,8 +83,8 @@ export default defineConfig({
         {
           label: '智能体开发',
           items: [
-            { label: '小程序目录与打包', slug: 'agent-dev/miniapps' },
             { label: '智能体开发核心概念', slug: 'agent-dev/concepts' },
+            { label: '小程序目录与打包', slug: 'agent-dev/miniapps' },
             {
               label: '插件开发',
               items: [
