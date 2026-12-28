@@ -924,26 +924,24 @@ function buildTocSection() {
     new Paragraph({ spacing: { before: 60, after: 110 }, border: { bottom: lineBorder(12, C.accent) }, keepNext: true, children: [run('目录', { size: 32, bold: true })] }),
     new Paragraph({ spacing: { before: 15, after: 110 }, children: [run('打开时选「是」更新页码。', { size: 18, color: C.muted })] }),
     new TableOfContents('目录', { hyperlink: true, headingStyleRange: '1-2' }),
-    new Paragraph({ children: [new PageBreak()] }),
   ];
 }
 
 function buildPartOpener(part) {
   return [
-    new Paragraph({ pageBreakBefore: true, spacing: { before: 560, after: 120 }, keepNext: true, children: [run(`PART 0${part.num}`, { code: true, size: 20, bold: true, color: C.accent })] }),
+    new Paragraph({ pageBreakBefore: true, spacing: { before: 120, after: 80 }, keepNext: true, children: [run(`PART 0${part.num}`, { code: true, size: 19, bold: true, color: C.accent })] }),
     new Paragraph({
       heading: HeadingLevel.HEADING_1,
       keepNext: true,
-      spacing: { before: 40, after: 220 },
+      spacing: { before: 20, after: 150 },
       border: { bottom: lineBorder(16, C.accent) },
-      children: [new Bookmark({ id: part.bookmarkId, children: [run(`第 ${part.num} 篇  ${part.title}`, { size: 40, bold: true })] })],
+      children: [new Bookmark({ id: part.bookmarkId, children: [run(`第 ${part.num} 篇  ${part.title}`, { size: 38, bold: true })] })],
     }),
-    new Paragraph({ spacing: { before: 80, after: 140, line: 340 }, children: [run(part.summary, { size: 21, color: C.inkSoft })] }),
-    new Paragraph({ spacing: { before: 40, after: 0 }, children: [run(`包含范围：第 ${part.startChapter}–${part.endChapter} 章`, { size: 19, color: C.muted })] }),
+    new Paragraph({ spacing: { before: 60, after: 220, line: 320 }, keepNext: true, children: [run(`${part.summary}（第 ${part.startChapter}–${part.endChapter} 章）`, { size: 20, color: C.inkSoft })] }),
   ];
 }
 
-async function buildChapterBlocks(ch, bookState) {
+async function buildChapterBlocks(ch, bookState, isFirstInPart = false) {
   const ctx = {
     slug: ch.slug, pageRoute: ch.pageRoute, htmlFilePath: ch.htmlFilePath,
     chapterNum: ch.num, chapterTitle: ch.title, leadIn: ch.leadIn,
@@ -960,10 +958,10 @@ async function buildChapterBlocks(ch, bookState) {
 
   const blocks = [
     new Paragraph({
-      pageBreakBefore: true,
+      ...(isFirstInPart ? {} : { pageBreakBefore: true }),
       heading: HeadingLevel.HEADING_2,
       keepNext: true,
-      spacing: { before: 80, after: 110 },
+      spacing: { before: isFirstInPart ? 140 : 80, after: 110 },
       border: { bottom: lineBorder(10, C.borderStrong) },
       children: [new Bookmark({ id: ch.bookmarkId, children: [run(`第 ${ch.num} 章  ${ch.title}`, { size: 32, bold: true })] })],
     }),
@@ -997,7 +995,9 @@ async function main() {
   const docChildren = [...buildCoverPage(plan), ...buildPreface(plan), ...buildTocSection()];
   for (const part of plan.parts) {
     docChildren.push(...buildPartOpener(part));
-    for (const ch of part.chapters) docChildren.push(...(await buildChapterBlocks(ch, bookState)));
+    for (let i = 0; i < part.chapters.length; i += 1) {
+      docChildren.push(...(await buildChapterBlocks(part.chapters[i], bookState, i === 0)));
+    }
     if (part.num === 5) {
       const url = `${MANUAL_ONLINE_URL}/changelog/`;
       docChildren.push(

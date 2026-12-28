@@ -173,7 +173,7 @@ DELETE /api/sessions/sess_abc123
 }
 ```
 
-### 使用规划模式
+### 先规划再执行（`planning`）
 
 只需要方案、不希望执行工具时，发送消息时覆盖为 `planning`：
 

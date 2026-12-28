@@ -102,6 +102,6 @@ Node.js 环境不能调用只为浏览器下载设计的 `downloadFile()`，所�
 | --- | --- |
 | 401 | API Key 是否吊销，REST 与 Socket.IO 是否使用同一 Token |
 | 能看历史但消息无响应 | 当前 session 是否激活，Socket.IO 是否订阅该会话 |
-| 智能体不执行工具 | `mode` 是否为 `executing`，角色是否强制规划模式 |
+| 智能体不执行工具 | `mode` 是否为 `executing`，角色是否强制「先规划再执行」（`planning`） |
 | 找不到文件 | 上传目录和消息里的文件名是否一致 |
 | 有 `chat:end` 但没产物 | 任务是否明确要求写文件；检查 `system:error` 和工具返回 |

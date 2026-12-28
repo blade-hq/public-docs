@@ -1,22 +1,22 @@
 ---
 title: "工作模式"
-description: 了解规划模式与干活模式的区别，掌握在 SDK 和前端界面中切换工作模式的方法。
+description: 了解「先规划再执行」与「直接执行」两种工作模式的区别，掌握在 SDK 和前端界面中切换模式的方法。
 ---
 
 Blade Agent 每次 `chat:send` 都在一个模式下运行。
 
-## 规划模式 vs 干活模式
+## 先规划再执行 vs 直接执行
 
 | 模式 | 字段值 | 行为 |
 | --- | --- | --- |
-| 规划模式 | `planning` | 拆需求、列计划、评审方案，不执行工具或修改文件 |
-| 干活模式 | `executing` | 调用工具、读写文件、运行命令、完成业务动作 |
+| 先规划再执行（激活后会话顶部显示「规划模式」标识） | `planning` | 拆需求、列计划、评审方案，不执行工具或修改文件 |
+| 直接执行 | `executing` | 调用工具、读写文件、运行命令、完成业务动作 |
 
 ## 何时用哪种
 
 **用 `executing`：**
 - 后端代用户发起任务，希望直接完成
-- 前端"发送/执行/分析"按钮，点击后立即干活
+- 前端"发送/执行/分析"按钮，点击后直接执行
 - 已上传文件到工作区，希望 Agent 读取处理
 - Headless 结构化输出
 
@@ -30,14 +30,14 @@ Blade Agent 每次 `chat:send` 都在一个模式下运行。
 ### Node.js / 前端
 
 ```ts
-// 干活模式
+// 直接执行
 socket.emit("chat:send", {
   session_id: sessionId,
   message: "请读取 data.csv，统计各渠道收入",
   mode: "executing",
 })
 
-// 规划模式
+// 先规划再执行
 socket.emit("chat:send", {
   session_id: sessionId,
   message: "先给数据分析方案，不要读取或修改文件",
@@ -64,7 +64,7 @@ async for event in client.chat(
         print(event.status)
 ```
 
-Headless 场景强制干活模式：
+Headless 场景强制直接执行：
 
 ```python
 async for event in client.chat(

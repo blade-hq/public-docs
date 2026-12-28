@@ -62,10 +62,10 @@ const client = new BladeClient({
 
 | 模式 | 字段值 | 用途 |
 | --- | --- | --- |
-| 规划模式 | `planning` | 拆需求、列计划、评审方案，不执行工具 |
-| 干活模式 | `executing` | 调用工具、读写文件、完成业务动作 |
+| 先规划再执行 | `planning` | 拆需求、列计划、评审方案，不执行工具 |
+| 直接执行 | `executing` | 调用工具、读写文件、完成业务动作 |
 
-真实业务请求默认使用干活模式：
+真实业务请求默认使用直接执行（`executing`）：
 
 ```ts
 socket.emit("chat:send", {
