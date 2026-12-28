@@ -7,7 +7,7 @@ appliesTo: ">=2608.0.0"
 ## 快速开始
 
 :::note[SDK 版本必须和后端版本一致]
-安装 SDK 时，版本号要和 Blade Agent 后端版本对应。优先请求无需鉴权的 `GET /api/version`；也可以在 Web UI 左上角 logo 旁查看：
+安装 SDK 时，版本号要和 Blade Agent 后端版本对应。优先请求无需鉴权的 `GET /api/version`；也可以在 Web UI 展开左侧边栏后，在左上角产品名下方查看：
 
 <img src="../../images/ba-version-location.png" alt="后端版本号位置">
 

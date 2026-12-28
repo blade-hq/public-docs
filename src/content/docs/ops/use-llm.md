@@ -9,9 +9,7 @@ description: 了解如何获取盒子内置大模型的接口地址与模型列�
 
 <img src="../../images/llm-gateway-entry.png" alt="从 Blade OS 桌面打开模型服务网关">
 
-控制台的「模型」页签可以查看可用模型列表和调用方式示例：
-
-<img src="../../images/llm-gateway-console.png" alt="Gateway 控制台 — 模型名称与调用方式">
+进入控制台后，在「模型」页签可以查看当前可用模型列表与调用示例，具体接口地址和测试样例见下文。
 
 ## 接口信息
 
