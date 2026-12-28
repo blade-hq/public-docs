@@ -1,0 +1,16 @@
+{
+  "kind": "miniapp",
+  "name": "stock-assistant",
+  "title": "智能盘点",
+  "version": "1.0.0",
+  "permissions": ["llm", "records.write"],
+  "collections": [{"name": "notes", "title": "盘点记录", "fields": {"text": "string"}}],
+  "components": [{
+    "id": "stock-assistant.page",
+    "kind": "iframe",
+    "title": "智能盘点",
+    "regions": ["nav"],
+    "open_mode": "window",
+    "entry": "index.html"
+  }]
+}
