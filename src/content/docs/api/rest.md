@@ -1,6 +1,6 @@
 ---
 title: "REST API 接口"
-description: REST API 接口的配置、使用步骤、接口行为和排查说明。
+description: 查阅会话、历史消息、检查点、文件工作空间和会话技能等 REST API 接口路径与调用说明。
 ---
 
 基础路径：`/api`  

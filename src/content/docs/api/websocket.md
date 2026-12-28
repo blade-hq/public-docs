@@ -1,6 +1,6 @@
 ---
 title: "WebSocket 接口"
-description: WebSocket 接口的配置、使用步骤、接口行为和排查说明。
+description: 掌握 Socket.IO 握手认证及客户端与服务端双向事件格式，实现对话消息的实时收发与流式更新。
 ---
 
 ## 连接

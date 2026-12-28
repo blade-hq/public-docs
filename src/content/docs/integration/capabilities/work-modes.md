@@ -1,6 +1,6 @@
 ---
 title: "工作模式"
-description: 工作模式的配置、使用步骤、接口行为和排查说明。
+description: 了解规划模式与干活模式的区别，掌握在 SDK 和前端界面中切换工作模式的方法。
 ---
 
 Blade Agent 每次 `chat:send` 都在一个模式下运行。

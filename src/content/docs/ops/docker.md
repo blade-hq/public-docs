@@ -1,6 +1,6 @@
 ---
 title: "Docker 部署"
-description: Docker 部署的配置、使用步骤、接口行为和排查说明。
+description: 了解平台各服务的依赖关系与启动顺序，完成 Docker Compose 部署、数据持久化配置与健康自检。
 ---
 
 ## 服务依赖关系

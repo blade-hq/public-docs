@@ -1,6 +1,6 @@
 ---
 title: "Blade OAuth 配置"
-description: Blade OAuth 配置的配置、使用步骤、接口行为和排查说明。
+description: 完成 Blade OAuth 统一认证服务的企业 SSO 免登对接、PAT 密钥配置及默认管理员密码修改。
 ---
 
 Blade OAuth 是平台的统一认证服务，运行在 `http://<host>:19000`，管理后台地址为 `http://<host>:19000/admin`。
@@ -26,7 +26,7 @@ pat:
 
 ## 默认账号
 
-:::danger 生产环境必须修改默认密码
+:::danger[生产环境必须修改默认密码]
 以下默认账号仅用于早期镜像的初始部署和测试，生产环境部署后必须立即修改密码。
 :::
 

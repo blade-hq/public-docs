@@ -1,6 +1,6 @@
 ---
 title: "聊天 UI 与自渲染"
-description: 聊天 UI 与自渲染的配置、使用步骤、接口行为和排查说明。
+description: 学会定制 ChatView 对话组件的样式与工具渲染，或基于 useChat Hook 在 React 中完全自渲染聊天界面。
 ---
 
 ## ChatView 组件
@@ -136,7 +136,7 @@ function prettyJson(value: unknown): string {
 }
 ```
 
-:::caution ToolCallInfo vs ToolCallProjection
+:::caution[ToolCallInfo vs ToolCallProjection]
 - `ToolCallInfo`（来自 `useChat`）：工具名字段是 `name`
 - `ToolCallProjection`（来自 `getSessionTurns`）：工具名字段是 `tool_name`
 

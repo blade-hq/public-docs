@@ -1,6 +1,6 @@
 ---
 title: "鉴权"
-description: 鉴权的配置、使用步骤、接口行为和排查说明。
+description: 学会在 Blade Agent 后台生成 API Token，并在 Node.js、前端和 Python SDK 中正确注入鉴权信息。
 ---
 
 SDK 的所有请求（REST 和 Socket.IO）都用同一个 Bearer Token 鉴权。

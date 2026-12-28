@@ -1,9 +1,9 @@
 ---
 title: "React 接入"
-description: React 接入的配置、使用步骤、接口行为和排查说明。
+description: 在 React 19 项目中快速集成 BladeClientProvider 和开箱即用的 ChatView 对话组件。
 ---
 
-:::note 完整示例工程
+:::note[完整示例工程]
 [下载 examples-react.zip](../../../downloads/examples-react.zip) — Vite + React 19 可运行工程，填好 `.env.local` 即可 `pnpm dev`。
 :::
 
@@ -16,7 +16,7 @@ description: React 接入的配置、使用步骤、接口行为和排查说明�
 pnpm add @blade-hq/agent-kit@<version> react@^19.0.0 react-dom@^19.0.0 @tanstack/react-query@^5.0.0 sonner@^2.0.7
 ```
 
-:::caution 版本要求
+:::caution[版本要求]
 - 必须使用 React 19，不支持 React 18
 - 不要用 `--force` 或 `--legacy-peer-deps` 绕过依赖检查
 :::
@@ -100,6 +100,6 @@ export function App() {
 }
 ```
 
-:::note 布局要求
+:::note[布局要求]
 `ChatView` 的外层容器必须是可收缩的 flex 容器，至少包含 `height`、`min-height: 0`、`display: flex`、`flex-direction: column`、`overflow: hidden`。
 :::

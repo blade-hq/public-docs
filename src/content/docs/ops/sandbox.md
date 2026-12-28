@@ -1,6 +1,6 @@
 ---
 title: "沙箱镜像定制"
-description: 沙箱镜像定制的配置、使用步骤、接口行为和排查说明。
+description: 通过容器提交或 Dockerfile 定制专属沙箱镜像，预装所需系统工具和 Python 依赖并保留可回滚备份。
 ---
 
 自定义 blade-agent 的 sandbox 运行环境镜像。操作前自动备份当前镜像为 `:bak` 标签，构建完成后覆盖回原镜像名，确保可随时回滚。

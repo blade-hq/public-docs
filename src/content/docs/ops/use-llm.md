@@ -1,6 +1,6 @@
 ---
 title: "使用盒子内的大模型"
-description: 使用盒子内的大模型的配置、使用步骤、接口行为和排查说明。
+description: 了解如何获取盒子内置大模型的接口地址与模型列表，并通过 OpenAI 兼容协议或 SDK 直接调用。
 ---
 
 盒子内置了大语言模型（LLM），通过 LLM Gateway 对外提供 OpenAI 兼容接口。你可以直接调用这些接口，将盒子作为 AI 后端接入自己的应用或工具。
@@ -24,7 +24,7 @@ description: 使用盒子内的大模型的配置、使用步骤、接口行为�
 | 认证方式 | API Key（Bearer Token） |
 | 默认 API Key | `sk-local` |
 
-:::note 从盒子本机访问
+:::note[从盒子本机访问]
 如果你在盒子桌面上操作，`<盒子IP>` 可以用 `127.0.0.1`。
 :::
 
@@ -35,7 +35,7 @@ description: 使用盒子内的大模型的配置、使用步骤、接口行为�
 | `qwen3.5-122b-int4` | Qwen3.5 122B（默认主模型） | 128K | 文本、图片 |
 | `qwen3-asr` | Qwen3 语音识别模型 | 4K | 音频 |
 
-:::note 模型别名
+:::note[模型别名]
 Gateway 预配置了一组别名，将常见的 Claude 模型名映射到本地模型。如果你的工具硬编码了 `claude-sonnet-4-20250514` 等模型名，无需修改即可使用。
 :::
 
@@ -246,7 +246,7 @@ response = client.chat.completions.create(
 | LangChain | 使用 `ChatOpenAI(base_url=..., api_key=...)` |
 | LlamaIndex | 使用 `OpenAI(api_base=..., api_key=...)` |
 
-:::caution 注意事项
+:::caution[注意事项]
 - 部分工具可能不支持 `chat_template_kwargs` 参数，此时模型会默认开启思考模式
 - 如果工具要求 HTTPS，需要在盒子前面加反向代理（如 Nginx）
 - 盒子默认在内网运行，确保你的工具能访问盒子的 IP 和端口
