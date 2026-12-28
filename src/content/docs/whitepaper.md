@@ -163,7 +163,7 @@ graph LR
 - **规划 / 执行两种模式**：先拆需求列计划再执行，或直接执行。
 - **定时任务**：按日历计划自动触发会话。
 
-<img src="../images/whitepaper/ba-scheduled.jpg" alt="定时任务日历视图">
+<img src="../images/whitepaper/ba-scheduled.jpg" alt="定时任务工作台">
 
 ### 2.7 Blade OS：桌面、应用市场与运行保障
 

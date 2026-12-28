@@ -72,7 +72,7 @@ export default defineConfig({
               label: '智能助手',
               collapsed: false,
               items: [
-                { label: '选择解决方案与角色', slug: 'guide/solutions-and-roles' },
+                { label: '选择场景与角色', slug: 'guide/solutions-and-roles' },
                 { label: '对话与交互', slug: 'guide/chat' },
                 { label: '会话管理', slug: 'guide/sessions' },
                 { label: '记忆功能', slug: 'guide/memory' },
