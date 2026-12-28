@@ -36,7 +36,8 @@ curl -f http://<host>:8020/api/version
 - **管理员创建**：由组织管理员在 Blade OAuth 管理端（如 `http://<host>:19000/admin`）创建并分发账号与初始密码；
 - **手机号自助注册**：管理员开启自助注册后，可在登录页通过手机号完成注册；
 - **渠道邀请链接**：通过管理员下发的专属渠道链接注册并加入对应权限范围；
-- **企业 SSO / 飞书登录**：已接入企业身份源或飞书的环境，可直接在登录页点击对应快捷入口登录。
+- **企业 SSO 登录**：已接入企业身份源（OIDC / SAML 等）的环境，可在登录页通过企业统一身份认证登录；
+- **飞书登录**：已打通飞书应用的环境，可直接在登录页点击飞书快捷入口登录。
 
 > **登录前须知**：
 > 1. 首个登录用户**不会**自动成为管理员，管理员身份由 Blade OAuth 组织角色声明决定；
@@ -62,9 +63,21 @@ curl -f http://<host>:8020/api/version
 
 ---
 
+## 认识智能助手首页
+
+进入智能助手后，页面分为三个核心区域：
+
+- **左侧导航栏**（图 **①**）：新建对话、全局搜索、能力入口与历史会话；
+- **中央输入区**（图 **②**）：上传附件、切换模式/模型、输入指令与语音输入；
+- **快捷场景卡**（图 **③**）：常用工作场景直达按钮，末尾点击 **更多场景 →** 可进入全部场景列表。
+
+<img src="../../images/getting-started/step1-home-overview.png" alt="认识 Blade Agent 首页左侧导航栏、中央输入区与快捷场景卡" class="article-shot">
+
+---
+
 ## 实战：3 分钟跑通第一个可验证任务
 
-下面用一份「示例企业」IT 支持部的 10 条虚拟工单表，完成一次从上传到结果验收的闭环练习：
+下面用一份「示例企业」IT 支持部的 10 条虚拟工单表，按与上方录屏一致的 4 个步骤完成从上传到验收的闭环练习：
 
 - **样例数据**（全部为 `示例员工A–J` 虚拟数据，可直接下载上传）：[下载 getting-started-tickets-sample.csv](../../downloads/getting-started-tickets-sample.csv)
 - **直接复制以下提示词**：
@@ -73,29 +86,25 @@ curl -f http://<host>:8020/api/version
 读取已上传的 getting-started-tickets-sample.csv（示例企业 IT 工单表，共 10 条），请用 Python 脚本精确统计并完成三件事：1）按「状态」统计各组工单数并校验总数等于 10；2）列出所有优先级为「高」且状态不是「已关闭」的工单编号与提交人；3）把统计表和重点工单清单保存为 summary.md，严禁编造表外数据。
 ```
 
-### 步骤 1：认识智能助手首页
-
-进入智能助手后，页面分为三个核心区域：
-
-- **左侧导航栏**（图 **①**）：新建对话、全局搜索、能力入口与历史会话；
-- **中央输入区**（图 **②**）：上传附件、切换模式/模型、输入指令与语音输入；
-- **快捷场景卡**（图 **③**）：常用工作场景直达按钮，末尾点击 **更多场景 →** 可进入全部场景列表。
-
-<img src="../../images/getting-started/step1-home-overview.png" alt="步骤 1：认识 Blade Agent 首页左侧导航栏、中央输入区与快捷场景卡" class="article-shot">
-
-### 步骤 2：上传示例工单 CSV
+### 步骤 1：点击左下角「+」上传样例工单 CSV
 
 点击输入区左下角 `+`（图 **①**），将鼠标移到 **添加文件**（图 **②**），点击 **上传文件**（图 **③**），选中刚下载的 `getting-started-tickets-sample.csv`。
 
-<img src="../../images/getting-started/step2-upload-ticket-csv.png" alt="步骤 2：通过加号菜单添加文件并上传示例工单 CSV" class="article-shot">
+<img src="../../images/getting-started/step2-upload-ticket-csv.png" alt="步骤 1：通过加号菜单添加文件并上传示例工单 CSV" class="article-shot">
 
-### 步骤 3：确认附件就绪并发送指令
+### 步骤 2：确认附件上传完成，输入指令并发送
 
 确认输入框上方已出现 `getting-started-tickets-sample.csv` 文件卡片（图 **①**），粘贴前面的提示词，点击右下角蓝色发送按钮（图 **②**）或按回车提交。
 
-<img src="../../images/getting-started/step3-upload-and-send.png" alt="步骤 3：确认 CSV 附件就绪、粘贴提示词并点击发送" class="article-shot">
+<img src="../../images/getting-started/step3-upload-and-send.png" alt="步骤 2：确认 CSV 附件就绪、粘贴提示词并点击发送" class="article-shot">
 
-### 步骤 4：在右侧「预览」区逐项验收 `summary.md`
+### 步骤 3：等待智能体编写 Python 脚本统计并生成 `summary.md`
+
+提交后，智能体会自动在云电脑沙盒中读取 CSV、编写并运行 `analyze_tickets.py`（图 **①**），同时在右侧 **工作空间** 文件树实时生成脚本与结果文件（图 **②**）。过程无需手动干预，等待左下角红色停止按钮恢复为发送按钮即可验收。
+
+<img src="../../images/getting-started/step3-execution.png" alt="步骤 3：智能体自动编写并运行 Python 统计脚本 analyze_tickets.py 生成 summary.md" class="article-shot">
+
+### 步骤 4：点开右侧「预览」验收 `summary.md`
 
 等待执行完毕后，不要只看到“任务完成”就结束，请按以下三步核对结果：
 
