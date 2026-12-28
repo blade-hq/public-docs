@@ -70,6 +70,8 @@ export default defineConfig({
                 { label: '会话管理', slug: 'guide/sessions' },
                 { label: '记忆功能', slug: 'guide/memory' },
                 { label: '定时任务', slug: 'guide/scheduled-tasks' },
+                { label: '小程序', slug: 'guide/miniapps' },
+                { label: '智能体插件', slug: 'guide/plugins' },
                 { label: '浏览器插件', slug: 'guide/browser-extension' },
               ],
             },
@@ -81,6 +83,7 @@ export default defineConfig({
         {
           label: '智能体开发',
           items: [
+            { label: '小程序目录与打包', slug: 'agent-dev/miniapps' },
             { label: '智能体开发核心概念', slug: 'agent-dev/concepts' },
             {
               label: '插件开发',

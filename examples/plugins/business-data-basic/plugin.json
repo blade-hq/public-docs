@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "business-data",
+  "version": "0.1.0",
+  "description": "查询演示业务数据，支持销售与库存数据集",
+  "extensions": {
+    "cn.com.bladeai.agent": {
+      "display_name": "业务数据"
+    }
+  }
+}
