@@ -1,6 +1,6 @@
 ---
 title: "LLM Gateway 配置"
-description: LLM Gateway 配置的配置、使用步骤、接口行为和排查说明。
+description: 配置 LLM Gateway 统一管理多路大模型上游，掌握协议接入、视觉模态声明和模型路由规则。
 ---
 
 LLM Gateway 是统一网关，为内网散落的 LLM 上游（vLLM、sglang、OpenAI 兼容服务等）提供单一入口，同时暴露 OpenAI (`/v1/chat/completions`) 和 Anthropic (`/v1/messages`) 两套协议。
@@ -18,7 +18,7 @@ sources:
   - id: vllm-local
     name: 本地 vLLM
     protocol: openai
-    base_url: http://192.168.130.8:30020/v1
+    base_url: http://<网关地址>:30020/v1
     enabled: true
     priority: 20
     rescan_interval: 60s
@@ -49,7 +49,7 @@ Anthropic 协议的源需手动声明模型列表（无法自动发现）：
 ```yaml
   - id: anthropic-proxy
     protocol: anthropic
-    base_url: http://192.168.130.8:30021
+    base_url: http://<网关地址>:30021
     models: [qwen3.5-122b-int4]    # 手动指定
     enabled: true
 ```

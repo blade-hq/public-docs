@@ -1,6 +1,6 @@
 ---
 title: "内置系统工具"
-description: 内置系统工具的配置、使用步骤、接口行为和排查说明。
+description: 了解 Blade Agent 内置系统工具的参数约定、Bash 元数据输出以及可视化卡片和宿主通信能力。
 ---
 
 Blade Agent 提供多个内置系统工具，技能和智能体可以直接调用。

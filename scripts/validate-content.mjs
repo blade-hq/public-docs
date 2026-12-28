@@ -22,9 +22,14 @@ for (const path of files(contentDir)) {
   const fm = frontmatter(source);
   const name = relative(root, path);
   if (!/^description:\s*.+/m.test(fm)) errors.push(`${name}: 缺少 description`);
+  if (/配置、使用步骤、接口行为和排查说明/.test(fm)) errors.push(`${name}: description 使用套话模板`);
   if (/https:\/\/github\.com\/blade-hq\/blade-agent/.test(source)) errors.push(`${name}: 链接指向私有 blade-agent 仓库`);
   if (/blade agent run/.test(source)) errors.push(`${name}: 使用不存在的命令 blade agent run`);
   if (/1\.0\.10|0\.5\.11/.test(source)) errors.push(`${name}: 使用过期版本示例`);
+  const badAdmonitions = [...source.matchAll(/^:::(note|tip|caution|danger|info)[ \t]+\S/gm)];
+  if (badAdmonitions.length) {
+    errors.push(`${name}: 发现 ${badAdmonitions.length} 处 Starlight 提示框标题未使用方括号（应写为 :::${badAdmonitions[0][1]}[标题]）`);
+  }
 
   if (/contentType:\s*changelog-release/.test(fm)) {
     const version = fm.match(/^version:\s*["']?([^"'\n]+)/m)?.[1];

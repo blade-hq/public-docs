@@ -1,6 +1,6 @@
 ---
 title: "环境变量参考"
-description: 环境变量参考的配置、使用步骤、接口行为和排查说明。
+description: 查阅 blade-agent 的 .env 环境变量清单，按需配置模型、认证、技能、沙箱、记忆及功能开关。
 ---
 
 blade-agent 通过 `.env` 文件配置。复制模板后按需修改：

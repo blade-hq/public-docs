@@ -1,9 +1,9 @@
 ---
 title: "Python 后端接入"
-description: Python 后端接入的配置、使用步骤、接口行为和排查说明。
+description: 在 Python 3.12 后端项目中接入 blade-agent-kit，完成创建会话、流式对话与结构化一次性问答。
 ---
 
-:::note 完整示例工程
+:::note[完整示例工程]
 [下载 examples-python.zip](../../../downloads/examples-python.zip) — 包含 quickstart、headless、文件上传三个可运行脚本。
 :::
 
@@ -18,7 +18,7 @@ pip install blade-agent-kit==<version>
 uv add blade-agent-kit==<version>
 ```
 
-:::caution Python 版本
+:::caution[Python 版本]
 SDK 要求 `>=3.12, <3.13`。使用 3.13 或更高版本会安装失败。建议用 `uv venv --python 3.12` 创建独立环境。
 :::
 

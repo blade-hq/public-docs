@@ -6,8 +6,8 @@ appliesTo: ">=2608.0.0"
 
 ## 快速开始
 
-:::note SDK 版本必须和后端版本一致
-安装 SDK 时，版本号要和 Blade Agent 后端版本对应。优先请求无需鉴权的 `GET /api/version`；也可以在 Web UI 左上角 logo 旁查看：
+:::note[SDK 版本必须和后端版本一致]
+安装 SDK 时，版本号要和 Blade Agent 后端版本对应。优先请求无需鉴权的 `GET /api/version`；也可以在 Web UI 展开左侧边栏后，在左上角产品名下方查看：
 
 <img src="../../images/ba-version-location.png" alt="后端版本号位置">
 
@@ -24,7 +24,7 @@ appliesTo: ">=2608.0.0"
 
 下载后参照 `.env.example` 配置后端地址和 API Token，然后 `pnpm install && pnpm dev`（前端）或 `pip install -r requirements.txt && python quickstart.py`（Python）。
 
-:::caution 端口
+:::caution[端口]
 后端地址必须用 `:8020` 端口（`http://<host>:8020`）。同主机 `:80` 端口是 Blade OS，API 前缀为 `/api/v1/*`，与 SDK 不兼容。
 :::
 
@@ -62,10 +62,10 @@ const client = new BladeClient({
 
 | 模式 | 字段值 | 用途 |
 | --- | --- | --- |
-| 规划模式 | `planning` | 拆需求、列计划、评审方案，不执行工具 |
-| 干活模式 | `executing` | 调用工具、读写文件、完成业务动作 |
+| 先规划再执行 | `planning` | 拆需求、列计划、评审方案，不执行工具 |
+| 直接执行 | `executing` | 调用工具、读写文件、完成业务动作 |
 
-真实业务请求默认使用干活模式：
+真实业务请求默认使用直接执行（`executing`）：
 
 ```ts
 socket.emit("chat:send", {

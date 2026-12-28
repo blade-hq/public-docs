@@ -1,6 +1,6 @@
 ---
 title: "目录结构与 manifest"
-description: 目录结构与 manifest的配置、使用步骤、接口行为和排查说明。
+description: 掌握解决方案的标准目录结构与 solution.yaml 核心字段定义，快速搭建合规的解决方案工程。
 ---
 
 ## v3 目录结构

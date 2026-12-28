@@ -1,6 +1,6 @@
 ---
 title: "解决方案应用开发"
-description: 解决方案应用开发的配置、使用步骤、接口行为和排查说明。
+description: 学会通过配置 layout_type 和 ui.json，为解决方案定制工作台或独立应用形态的专属界面布局。
 ---
 
 ## 什么是 Solution App

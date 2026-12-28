@@ -1,13 +1,17 @@
 ---
 import { getCollection } from 'astro:content';
-import { compareReleaseEntries } from '../lib/content';
+import { compareReleaseEntries, compareVersionStrings } from '../lib/content';
 
-const base = import.meta.env.BASE_URL;
+const rawBase = import.meta.env.BASE_URL || '/';
+const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 const releases = (await getCollection('docs'))
   .filter((entry) => entry.data.contentType === 'changelog-release' && !entry.data.draft)
-  .sort(compareReleaseEntries);
+  .sort((a, b) => compareVersionStrings(b.data.version, a.data.version) || compareReleaseEntries(a, b));
 const stable = releases.find((entry) => entry.data.channel === 'stable');
-const beta = releases.find((entry) => entry.data.channel === 'beta');
+const latestBeta = releases.find((entry) => entry.data.channel === 'beta');
+const beta = latestBeta && (!stable || compareVersionStrings(latestBeta.data.version, stable.data.version) > 0)
+  ? latestBeta
+  : undefined;
 const formatDate = (date?: Date) => date
   ? new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'UTC' }).format(date).replaceAll('/', '-')
   : '';

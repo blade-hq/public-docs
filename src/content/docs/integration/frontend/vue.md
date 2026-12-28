@@ -1,9 +1,9 @@
 ---
 title: "Vue 接入"
-description: Vue 接入的配置、使用步骤、接口行为和排查说明。
+description: 在 Vue 3 项目中基于底层客户端和 Socket.IO 封装 composable，快速接入实时流式对话能力。
 ---
 
-:::note 完整示例工程
+:::note[完整示例工程]
 [下载 examples-vue.zip](../../../downloads/examples-vue.zip) — Vite + Vue 3 可运行工程，填好 `.env.local` 即可 `pnpm dev`。
 :::
 
@@ -173,7 +173,7 @@ export function extractText(blocks: unknown): string {
 }
 ```
 
-:::caution chat:send 类型问题
+:::caution[chat:send 类型问题]
 SDK 自动生成的类型把 `chat:send` 的 `message` 误标为对象，但后端实际接受字符串。传字符串时需要做一次类型断言：
 ```ts
 import type { ChatSendPayload } from "@blade-hq/agent-kit/client"
@@ -181,6 +181,6 @@ socket.emit("chat:send", { session_id, message: text } as unknown as ChatSendPay
 ```
 :::
 
-:::note 简化方案
+:::note[简化方案]
 如果不需要逐字流式动画，可以只在 `chat:end` 时调一次 `client.sessions.getSessionTurns(session_id)` 拿完整数据渲染，避免手动拼 `turn:patch`。
 :::

@@ -1,6 +1,6 @@
 ---
 title: "Node.js 后端接入"
-description: Node.js 后端接入的配置、使用步骤、接口行为和排查说明。
+description: 在 Node.js 后端项目中安装并初始化 Agent Kit，实现流式对话、一次性问答和会话管理接入。
 ---
 
 ## 安装
@@ -20,7 +20,7 @@ Node.js 项目必须使用 ESM：`package.json` 设置 `"type": "module"`。只�
 }
 ```
 
-:::danger 常见错误
+:::danger[常见错误]
 ```ts
 // 错误：不要从包根导入
 import { BladeClient } from "@blade-hq/agent-kit"

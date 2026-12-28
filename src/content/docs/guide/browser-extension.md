@@ -1,12 +1,16 @@
 ---
 title: "浏览器插件远程控制"
-description: 浏览器插件远程控制的配置、使用步骤、接口行为和排查说明。
+description: 安装并连接「Blade 浏览器助手」扩展，让智能体直接在你的 Chrome 浏览器中自动操作网页。
 ---
+
+> **说明**：本页介绍的「浏览器插件」安装在 Chrome / Edge 浏览器中，用于让智能体协助操作本地网页，与扩展智能体工具能力的[智能体插件](../plugins/)不是同一概念。
 
 ## 什么是浏览器插件
 
 安装「Blade 浏览器助手」Chrome 扩展后，智能体可以远程操作你当前浏览的网页。你只需在对话中描述要做什么，智能体会直接在你的浏览器中执行操作。
 <video src="../../images/browser-extension-demo.mp4" controls autoplay loop muted playsinline style="width:100%;border-radius:8px;margin-top:16px"></video>
+
+视频录制于较早版本。2612.1 起，安装后点「登录 Blade Agent」完成连接，不再需要粘贴 API Key。
 
 ## 安装方式
 

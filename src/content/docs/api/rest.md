@@ -1,6 +1,6 @@
 ---
 title: "REST API 接口"
-description: REST API 接口的配置、使用步骤、接口行为和排查说明。
+description: 查阅会话、历史消息、检查点、文件工作空间和会话技能等 REST API 接口路径与调用说明。
 ---
 
 基础路径：`/api`  
@@ -1741,11 +1741,13 @@ Solution 目录。
 { "value": "string" }
 ```
 
-### POST `/api/users/me/reset-computer`
+### POST `/api/users/me/reset-computer`（2612.1 已停用）
 
-重置用户计算环境。
+> **2612.1 已停用**：接口返回 `410 Gone`，云电脑重启、升级与重置操作已迁移至 Blade OS「沙盒管理」。
 
-**Response:**
+旧版本用于重置用户计算环境。
+
+**Response（历史格式）：**
 ```json
 {
   "removed_containers": 2,
@@ -1754,11 +1756,13 @@ Solution 目录。
 }
 ```
 
-### GET `/api/users/me/computer-upgrade`
+### GET `/api/users/me/computer-upgrade`（2612.1 已停用）
 
-检查计算环境升级状态。
+> **2612.1 已停用**：接口返回 `410 Gone`，请前往 Blade OS「沙盒管理」查看或操作。
 
-**Response:**
+旧版本用于检查计算环境升级状态。
+
+**Response（历史格式）：**
 ```json
 {
   "upgrade_available": true,
@@ -1768,11 +1772,13 @@ Solution 目录。
 }
 ```
 
-### POST `/api/users/me/upgrade-computer`
+### POST `/api/users/me/upgrade-computer`（2612.1 已停用）
 
-升级计算环境。
+> **2612.1 已停用**：接口返回 `410 Gone`，请前往 Blade OS「沙盒管理」操作。
 
-**Response:**
+旧版本用于升级计算环境。
+
+**Response（历史格式）：**
 ```json
 {
   "removed_containers": 1,

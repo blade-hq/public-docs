@@ -1,6 +1,6 @@
 ---
 title: "文件上传"
-description: 文件上传的配置、使用步骤、接口行为和排查说明。
+description: 学会通过 Python SDK、Node.js SDK 或 REST 接口把业务文件上传到会话工作空间供智能体读取分析。
 ---
 
 将普通业务文件（Markdown、CSV、PDF 等）上传到 Session Workspace，让智能体读取分析。

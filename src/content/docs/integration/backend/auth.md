@@ -1,13 +1,13 @@
 ---
 title: "鉴权"
-description: 鉴权的配置、使用步骤、接口行为和排查说明。
+description: 学会在 Blade Agent 中创建 API Key，并在 Node.js、前端和 Python SDK 中正确注入鉴权信息。
 ---
 
 SDK 的所有请求（REST 和 Socket.IO）都用同一个 Bearer Token 鉴权。
 
 ## 创建 API Key
 
-登录 Blade Agent Web UI（`http://<host>:8020`）-> 进入 `/env` 页面 -> 创建 API Token -> 复制 `sk-blade-v3-...` 格式的密钥。
+登录 Blade Agent Web UI（`http://<host>:8020`）-> 进入设置「API Keys」（或 `/env` 页面）-> 创建 API Key -> 复制 `sk-blade-v3-...` 格式的密钥。
 
 ```
 ┌─────────────────────────────────────────────┐

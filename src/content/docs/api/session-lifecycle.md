@@ -1,6 +1,6 @@
 ---
 title: "会话生命周期"
-description: 会话生命周期的配置、使用步骤、接口行为和排查说明。
+description: 按 HTTP 与 Socket.IO 原始协议走通创建会话、订阅流式响应、停止生成到清理会话的完整流程。
 ---
 
 ## 概览
@@ -173,7 +173,7 @@ DELETE /api/sessions/sess_abc123
 }
 ```
 
-### 使用规划模式
+### 先规划再执行（`planning`）
 
 只需要方案、不希望执行工具时，发送消息时覆盖为 `planning`：
 
