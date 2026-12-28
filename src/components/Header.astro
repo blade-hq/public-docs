@@ -73,12 +73,18 @@ const items = [
       .header {
         display: flex;
         justify-content: space-between;
-        gap: 0.5rem;
-        padding-inline-end: calc(var(--sl-nav-pad-x) + var(--sl-menu-button-size));
+        gap: 0.45rem;
+        padding-inline-end: calc(var(--sl-menu-button-size) + 0.5rem);
       }
       .brand { overflow: clip; flex: 1 1 auto; }
       .search { flex: 0 0 auto; }
       .right-group { flex: 0 0 auto; gap: 0.4rem; }
+    }
+    @media (max-width: 24rem) {
+      .header {
+        gap: 0.3rem;
+        padding-inline-end: calc(var(--sl-menu-button-size) + 0.35rem);
+      }
     }
   }
 </style>

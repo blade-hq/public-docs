@@ -263,4 +263,8 @@ const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
     .me-panel { position: fixed; top: calc(var(--sl-nav-height, 3.5rem) + 0.5rem); inset-inline: 0.75rem; width: auto; max-width: 22rem; margin-inline-start: auto; }
     .me-actions { grid-template-columns: 1fr; }
   }
+  @media (max-width: 30rem) {
+    .me-trigger { width: 2rem; padding: 0; justify-content: center; gap: 0; }
+    .me-label-short { display: none; }
+  }
 </style>
