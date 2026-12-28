@@ -46,7 +46,14 @@ export default defineConfig({
       plugins: [
         starlightLinksValidator({
           errorOnRelativeLinks: false,
-          exclude: ['/public-docs/downloads/**', '/downloads/**'],
+          exclude: [
+            '/public-docs/downloads/**',
+            '/downloads/**',
+            // PR #10（小程序/插件/连接器）合并后移除以下三项
+            '**/guide/miniapps/',
+            '**/guide/plugins/',
+            '**/guide/connectors/',
+          ],
         }),
       ],
       sidebar: [
