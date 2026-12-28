@@ -54,3 +54,31 @@ async function grade(session_id) {
 ```
 
 脚本从 `--output` 取得待检查目录，从 `--private` 取得随包提供的评分素材目录，把 JSON 对象或数组写到 `--result` 指定的文件。运行时限 120 秒，结果最大 256 KiB。超时或沙盒不可用时先记录执行失败，不要把这类错误记作模型答错。
+
+下面是一份可放到 `grade/check.py` 的最小脚本。它只读取 `out/result.json`，把交付错误和数值错误分开。只把报告当作数据读取，不执行报告里的内容。
+
+```python
+import argparse
+import json
+from pathlib import Path
+
+parser = argparse.ArgumentParser()
+for name in ("output", "private", "result"):
+    parser.add_argument("--" + name, type=Path, required=True)
+args = parser.parse_args()
+expected = {"A": 2, "B": 13, "total": 15}
+source = args.output / "result.json"
+try:
+    if source.is_symlink() or not source.is_file() or source.stat().st_size > 65536:
+        raise ValueError("invalid report")
+    data = json.loads(source.read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or any(type(data.get(k)) is not int for k in expected):
+        raise ValueError("invalid fields")
+    wrong = [k for k, v in expected.items() if data[k] != v]
+    result = {"status": "wrong" if wrong else "passed", "wrong_fields": wrong}
+except (OSError, ValueError, RecursionError):
+    result = {"status": "invalid_report"}
+args.result.write_text(json.dumps(result), encoding="utf-8")
+```
+
+本例只接受不超过 64 KiB 的普通文件。正确结果返回 `passed`。把合计改成 14，应返回 `wrong`，并在 `wrong_fields` 中列出 `total`。删除合计字段则返回 `invalid_report`。如果连 `out` 目录都没有生成，评分调用会在运行脚本之前失败，请先核对任务产物。
