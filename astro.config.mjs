@@ -46,7 +46,7 @@ export default defineConfig({
       plugins: [
         starlightLinksValidator({
           errorOnRelativeLinks: false,
-          exclude: ['/public-docs/downloads/**'],
+          exclude: ['/public-docs/downloads/**', '/downloads/**'],
         }),
       ],
       sidebar: [
