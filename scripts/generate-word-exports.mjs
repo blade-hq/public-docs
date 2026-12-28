@@ -270,10 +270,10 @@ function buildBookPlan() {
   }
 
   const rawParts = [
-    { num: 1, title: '快速上手与日常使用', summary: '面向业务人员与日常使用者，覆盖首次登录、Blade OS 桌面、角色选择、对话交互、会话管理、记忆功能、定时任务与浏览器插件。', slugs: part1Slugs },
+    { num: 1, title: '快速上手与日常使用', summary: '面向业务人员与日常使用者，覆盖首次登录、Blade OS 桌面、场景与角色选择、对话交互、会话管理、记忆功能、定时任务、小程序、连接器、智能体插件与浏览器插件。', slugs: part1Slugs },
     { num: 2, title: '进阶能力与工作台', summary: '介绍云电脑、软件工厂与可视化技能编辑器等进阶工作台能力，帮助团队沉淀可复用的应用与工作流。', slugs: part2Slugs },
     { num: 3, title: '运维与部署指南', summary: '面向私有化部署与运维团队，完整说明系统架构边界、Docker 部署、Blade OAuth、大模型接入、沙箱镜像、环境变量、监控观测与安全合规。', slugs: part3Slugs },
-    { num: 4, title: '开发者与系统集成', summary: '覆盖智能体开发（插件、解决方案、技能与调试）、前后端应用接入 SDK（React / Vue / Node.js / Python）以及 REST 与 WebSocket 接口参考。', slugs: part4Slugs },
+    { num: 4, title: '开发者与系统集成', summary: '覆盖智能体开发（小程序、连接器、插件、解决方案、技能与调试）、前后端应用接入 SDK（React / Vue / Node.js / Python）以及 REST 与 WebSocket 接口参考。', slugs: part4Slugs },
     { num: 5, title: '平台白皮书与版本更新日志', summary: '提供 Blade Agent 平台整体架构白皮书，并收录 2612 系列正式版本（v2612.1.0、v2612.0.0）的完整升级与变更说明。', slugs: part5Slugs },
   ].filter((p) => p.slugs.length > 0);
 
