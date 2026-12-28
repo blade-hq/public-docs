@@ -70,6 +70,9 @@ export default defineConfig({
                 { label: '会话管理', slug: 'guide/sessions' },
                 { label: '记忆功能', slug: 'guide/memory' },
                 { label: '定时任务', slug: 'guide/scheduled-tasks' },
+                { label: '小程序', slug: 'guide/miniapps' },
+                { label: '连接器', slug: 'guide/connectors' },
+                { label: '智能体插件', slug: 'guide/plugins' },
                 { label: '浏览器插件', slug: 'guide/browser-extension' },
               ],
             },
@@ -82,6 +85,27 @@ export default defineConfig({
           label: '智能体开发',
           items: [
             { label: '智能体开发核心概念', slug: 'agent-dev/concepts' },
+            {
+              label: '小程序开发',
+              items: [
+                { label: '小程序开发概览', slug: 'agent-dev/miniapps' },
+                { label: '开发第一个小程序', slug: 'agent-dev/miniapps/quickstart' },
+                { label: '目录、清单与页面入口', slug: 'agent-dev/miniapps/structure' },
+                { label: '页面运行与 SDK', slug: 'agent-dev/miniapps/runtime' },
+                { label: '模型调用与数据记录', slug: 'agent-dev/miniapps/records' },
+                { label: '智能体对话与事件', slug: 'agent-dev/miniapps/agent' },
+                { label: '权限与外部服务', slug: 'agent-dev/miniapps/permissions' },
+                { label: '任务评测', slug: 'agent-dev/miniapps/evaluation' },
+                { label: '发布、更新与排错', slug: 'agent-dev/miniapps/publish' },
+              ],
+            },
+            {
+              label: '连接器开发',
+              items: [
+                { label: '创建个人连接器', slug: 'agent-dev/connector/create' },
+                { label: '连接验证与业务操作', slug: 'agent-dev/connector/operations' },
+              ],
+            },
             {
               label: '插件开发',
               items: [

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>库存看板</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; padding:5%; font:16px/1.6 system-ui,sans-serif; color:#183338; background:#f1f6f5 }
+main { max-width:800px; margin:auto }
+header,section,label { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap }
+h1 { font-size:26px; margin:0 }
+small,th { color:#516b6e; font-weight:500 }
+section { background:#124a48; color:white; padding:20px; border-radius:14px; margin:18px 0 }
+input { width:80px; padding:6px; border:none; border-radius:6px; font:inherit }
+table { width:100%; border-collapse:collapse; background:white; border-radius:14px }
+th,td { text-align:left; padding:14px 3%; border-bottom:1px solid #e1ebe9 }
+td:last-child { color:#08705f }
+tr.low td:last-child { color:#a14308; font-weight:600 }
+</style>
+<main>
+<header><h1>库存看板</h1><small>示例数据 · 单位为件</small></header>
+<section><label>库存低于 <input type="number" value="10" min="0" max="9999" required> 件</label><strong aria-live="polite"></strong></section>
+<table>
+<thead><tr><th>商品</th><th>库存</th><th>状态</th></tr></thead>
+<tbody><tr><td>笔记本 A</td><td>18</td><td></td></tr>
+<tr><td>文件夹 B</td><td>7</td><td></td></tr></tbody>
+</table>
+</main>
+<script>
+const limit = document.querySelector('input')
+function refresh() {
+  let count = 0
+  const valid = limit.validity.valid
+  for (const row of document.querySelectorAll('tbody tr')) {
+    const low = valid && Number(row.cells[1].textContent) < limit.valueAsNumber
+    row.classList.toggle('low', low)
+    row.cells[2].textContent = !valid ? '—' : low ? '需补货' : '充足'
+    if (low) count++
+  }
+  document.querySelector('strong').textContent = valid ? count + ' 种商品需补货' : '请输入 0 到 9999 之间的整数'
+}
+limit.addEventListener('input', refresh)
+refresh()
+</script>
+</html>

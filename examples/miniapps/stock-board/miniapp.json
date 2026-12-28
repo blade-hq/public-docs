@@ -1,0 +1,14 @@
+{
+  "kind": "miniapp",
+  "name": "stock-board",
+  "title": "库存看板",
+  "version": "1.0.0",
+  "permissions": [],
+  "components": [{
+    "id": "stock-board.page",
+    "kind": "iframe",
+    "title": "库存看板",
+    "regions": ["nav"],
+    "entry": "index.html"
+  }]
+}
